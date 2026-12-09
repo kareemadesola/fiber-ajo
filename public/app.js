@@ -46,7 +46,7 @@ function render() {
   const g = state.group;
   document.getElementById("name").textContent = g.name;
   document.getElementById("sub").textContent =
-    `${g.members.length} members - ${fmt(g.contribution)} each per round - a new round every ${g.roundEveryMs / 60000} min`;
+    `${g.members.length} members - ${fmt(g.contribution)} each per round - a new round every ${g.roundEveryMs >= 60000 ? `${g.roundEveryMs / 60000} min` : `${Math.round(g.roundEveryMs / 1000)} s`}`;
 
   // Headline: what is happening now.
   const now = document.getElementById("now");
