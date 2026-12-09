@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajo over Fiber</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="name">Ajo</h1>
+      <p id="sub" class="muted"></p>
+    </div>
+    <p class="note">Every contribution goes straight from one member's Fiber wallet to that round's recipient. Nobody holds a pot.</p>
+  </header>
+
+  <section id="now" class="card"></section>
+
+  <section>
+    <h2>Rounds</h2>
+    <div class="table-wrap"><table id="grid"></table></div>
+    <p class="legend">
+      <span class="pill paid">paid</span> <span class="pill paying">paying</span>
+      <span class="pill due">due</span> <span class="pill failed">failed</span>
+      <span class="pill upcoming">upcoming</span> <span class="pill self">receives</span>
+    </p>
+  </section>
+
+  <section>
+    <h2>Members</h2>
+    <div id="members" class="members"></div>
+  </section>
+
+  <section>
+    <h2>Payment record</h2>
+    <ol id="log" class="log"></ol>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

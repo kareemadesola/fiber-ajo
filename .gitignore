@@ -1,0 +1,35 @@
+# Fiber binaries (downloaded, not ours)
+fiber/dist
+*.tar.gz
+
+# Node secrets and runtime state: NEVER commit
+fiber/nodes/.password
+fiber/nodes/*/ckb/
+fiber/nodes/*/fiber/
+fiber/nodes/*/*.log
+**/key
+*.pem
+.env
+.env.*
+!.env.example
+
+# App
+node_modules/
+dist/
+build/
+data/
+*.sqlite
+*.db
+*.log
+.playwright-mcp/
+.DS_Store
+
+# Work-tooling artifacts
+asterix_story_log.json
+fiber/nodes/shop-lost-*/
+
+# Demo video intermediates
+docs/video/raw/
+
+# Ajo
+fiber/nodes/.password.*

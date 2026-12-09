@@ -1,0 +1,13 @@
+{
+  "id": "lagos-london-ajo",
+  "name": "Lagos-London Ajo",
+  "contributionCkb": 10,
+  "roundEveryMinutes": 2,
+  "members": [
+    { "id": "ada",   "name": "Ada",   "country": "Nigeria",        "rpcUrl": "http://127.0.0.1:8247", "autopay": true },
+    { "id": "bayo",  "name": "Bayo",  "country": "United Kingdom", "rpcUrl": "http://127.0.0.1:8257", "autopay": true },
+    { "id": "chidi", "name": "Chidi", "country": "Canada",         "rpcUrl": "http://127.0.0.1:8267", "autopay": true },
+    { "id": "dami",  "name": "Dami",  "country": "Ghana",          "rpcUrl": "http://127.0.0.1:8277", "autopay": false }
+  ],
+  "payoutOrder": ["ada", "bayo", "chidi", "dami"]
+}
