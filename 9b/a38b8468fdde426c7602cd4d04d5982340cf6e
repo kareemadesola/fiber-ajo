@@ -1,0 +1,28 @@
+scripts/demo/record.mjs
+  s_0bab4332dc9389::t_d22b6ccc1756a3 46
+  s_0bab4332dc9389::t_7ff8103ee7e5dd 1-45,47-176
+scripts/demo/make-video.sh
+  s_0bab4332dc9389::t_79f81710c26f1f 1-30
+public/app.js
+  s_0bab4332dc9389::t_d22b6ccc1756a3 49
+package.json
+  s_0bab4332dc9389::t_6331a851435b14 20
+package-lock.json
+  s_0bab4332dc9389::t_750bb7bd0654d5 17,892-904
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "9ba38b8468fdde426c7602cd4d04d5982340cf6e",
+  "prompts": {},
+  "sessions": {
+    "s_0bab4332dc9389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63d4a508-606b-408e-bf3a-376281f3a365",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kadesola <kadesola@gmail.com>"
+    }
+  }
+}
