@@ -1,0 +1,43 @@
+src/engine.ts
+  s_0bab4332dc9389::t_776791df8eed00 57,60,85-89,91-120
+  s_0bab4332dc9389::t_fed6980c9bd75f 90
+fiber/node_wallet.py
+  s_0bab4332dc9389::t_45b6b69d2d9f02 1-45
+public/style.css
+  s_0bab4332dc9389::t_8508b910a0a8dd 36-39
+public/index.html
+  s_0bab4332dc9389::t_8508b910a0a8dd 18-19
+fiber/open-member-channel.sh
+  s_0bab4332dc9389::t_a78b6ab406e0bf 3-9,11,14-38,40,44-46,49-50,52-60
+fiber/new-node.sh
+  s_0bab4332dc9389::t_443196d2e48415 1-13
+public/app.js
+  s_0bab4332dc9389::t_8508b910a0a8dd 33-36,87,131-141,143
+fiber/balance.sh
+  s_0bab4332dc9389::t_443196d2e48415 2-6,8,10-11
+src/cli.ts
+  s_0bab4332dc9389::t_fed6980c9bd75f 7,11,87,90,97-109
+src/server.ts
+  s_0bab4332dc9389::t_fed6980c9bd75f 7,12-13,62-64,67
+  s_0bab4332dc9389::t_ef008c2a23b524 68
+README.md
+  s_0bab4332dc9389::t_bf3ef12c7b772f 43-61
+.gitignore
+  s_0bab4332dc9389::t_9c3dbfdd094ee2 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "690280958c9221db95e8d6a37c5346251f51ea4c",
+  "prompts": {},
+  "sessions": {
+    "s_0bab4332dc9389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63d4a508-606b-408e-bf3a-376281f3a365",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kadesola <kadesola@gmail.com>"
+    }
+  }
+}
