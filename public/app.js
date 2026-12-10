@@ -30,8 +30,10 @@ async function pay(round, member, btn) {
   btn.disabled = true;
   btn.textContent = "Paying...";
   const r = await fetch(`/api/rounds/${round}/pay/${member}`, { method: "POST" });
-  const body = await r.json();
-  if (!r.ok) alert(body.error);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) alert(body.error ?? `Server error ${r.status}`);
+  else if (body.result === "failed") alert(`Payment failed: ${(body.error ?? "unknown error").split(": ")[0]}\n\n${body.error ?? ""}`);
+  else if (body.result === "skipped") btn.textContent = "Still sending...";
   await refresh();
   refreshBalances();
 }
@@ -82,6 +84,7 @@ function render() {
       }
       const c = r.contributions.find((x) => x.from === m.id);
       const cell = el("td", {}, el("span", { class: `pill ${c.state}`, title: c.error ?? c.paymentHash ?? "" }, c.state));
+      if (c.state === "failed" && c.error) cell.append(el("small", { class: "err", title: c.error }, c.error.split(": ")[0]));
       if (c.state === "due" || c.state === "failed") {
         const b = el("button", {}, "Pay");
         b.onclick = () => pay(r.round, m.id, b);
@@ -125,7 +128,18 @@ function renderLog() {
   if (!items.length) log.append(el("li", { class: "muted" }, "No payments yet."));
 }
 
-refresh();
+async function refreshHealth() {
+  const box = document.getElementById("health");
+  const list = await (await fetch("/api/health")).json().catch(() => null);
+  const bad = (list ?? []).filter((h) => !h.ok);
+  box.hidden = !bad.length;
+  if (!bad.length || !state) return;
+  box.replaceChildren(el("strong", {}, "Some members cannot pay right now"),
+    el("ul", {}, ...bad.map((h) => el("li", {}, `${nameOf(h.id)}: ${h.problem}`))));
+}
+
+refresh().then(refreshHealth);
 refreshBalances();
+setInterval(refreshHealth, 10000);
 setInterval(refresh, 2000);
 setInterval(refreshBalances, 10000);

@@ -33,3 +33,4 @@ docs/video/raw/
 
 # Ajo
 fiber/nodes/.password.*
+__pycache__/

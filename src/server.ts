@@ -4,12 +4,13 @@
 //   GET  /api/state                      group, rounds, who paid, totals
 //   GET  /api/balances                   each member's spendable Fiber balance
 //   POST /api/rounds/:round/pay/:member  pay one contribution now (the member's "Pay" button)
+//   GET  /api/health                     can each member pay right now? (node up, channel open, balance)
 
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
-import { allRounds, memberTotals, payersOf } from "./ajo.js";
-import { Engine } from "./engine.js";
+import { allRounds, contributionState, memberTotals, payersOf } from "./ajo.js";
+import { Engine, health } from "./engine.js";
 import { Ledger, loadGroup } from "./store.js";
 
 const PORT = Number(process.env.PORT ?? 8090);
@@ -58,8 +59,12 @@ app.post("/api/rounds/:round/pay/:member", async (c) => {
   if (!Number.isInteger(round) || round < 1 || round > group.payoutOrder.length) return c.json({ error: "bad round" }, 400);
   if (!payersOf(group, round).includes(member)) return c.json({ error: `${member} does not pay in round ${round}` }, 400);
   if (Date.now() < group.startAt + (round - 1) * group.roundEveryMs) return c.json({ error: "round not due yet" }, 400);
-  return c.json({ result: await engine.pay(round, member) });
+  const result = await engine.pay(round, member);
+  const { record } = contributionState(group, ledger.all(), round, member, Date.now());
+  return c.json({ result, error: result === "failed" ? record?.error : undefined });
 });
+
+app.get("/api/health", async (c) => c.json(await health(engine, group)));
 
 app.use("/*", serveStatic({ root: "./public" }));
 

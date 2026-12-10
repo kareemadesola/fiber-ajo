@@ -54,10 +54,10 @@ export class Engine {
         this.record(round, from, to, "pending", hash);
         const s = await payer.waitForPayment(hash);
         if (s.status === "Success") return this.record(round, from, to, "paid", hash);
-        if (s.status === "Failed") return this.record(round, from, to, "failed", hash, s.failedError ?? "payment failed");
+        if (s.status === "Failed") return this.record(round, from, to, "failed", hash, explain(s.failedError ?? "payment failed"));
         return "skipped"; // still in flight; the next call resolves it
       } catch (e) {
-        return this.record(round, from, to, "failed", hash, (e as Error).message);
+        return this.record(round, from, to, "failed", hash, explain((e as Error).message));
       }
     } finally {
       this.busy.delete(key);
@@ -81,4 +81,40 @@ export class Engine {
     this.ledger.add({ groupId: this.group.id, round, from, to, amount: this.group.contribution, status, paymentHash, at: Date.now(), error });
     return status === "pending" ? ("skipped" as const) : status;
   }
+}
+
+/** Turn raw node errors into a sentence a member can act on. The raw text is kept after a colon. */
+export function explain(raw: string): string {
+  const r = raw.toLowerCase();
+  let why = "";
+  if (r.includes("fetch failed") || r.includes("econnrefused") || r.includes("operation was aborted")) why = "wallet node is offline";
+  else if (r.includes("max outbound liquidity 0")) why = "no open channel with money in it";
+  else if (r.includes("insufficient balance")) why = "not enough balance in the channel";
+  else if (r.includes("failed to build route") || r.includes("no path")) why = "no route to the recipient";
+  return why ? `${why}: ${raw}` : raw;
+}
+
+export interface MemberHealth {
+  id: string;
+  ok: boolean;
+  problem?: string;
+  readyChannels?: number;
+  spendable?: string;
+}
+
+/** Can each member pay a contribution right now? Checked against their own node. */
+export async function health(engine: Engine, group: Group): Promise<MemberHealth[]> {
+  return Promise.all(group.members.map(async (m): Promise<MemberHealth> => {
+    try {
+      const chans = await engine.client(m.id).listChannels();
+      const ready = chans.filter((c) => c.state === "ChannelReady");
+      const spendable = ready.reduce((s, c) => s + c.localBalance, 0n);
+      const base = { id: m.id, readyChannels: ready.length, spendable: spendable.toString() };
+      if (!ready.length) return { ...base, ok: false, problem: "no open channel: run fiber/open-member-channel.sh" };
+      if (spendable < group.contribution) return { ...base, ok: false, problem: "balance is below one contribution" };
+      return { ...base, ok: true };
+    } catch {
+      return { id: m.id, ok: false, problem: "wallet node is offline: start it with fiber/start-node.sh" };
+    }
+  }));
 }

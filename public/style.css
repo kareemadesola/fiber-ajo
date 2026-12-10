@@ -33,3 +33,7 @@ button:disabled { opacity: .6; cursor: default; }
 .log { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 12px 36px; margin: 0; }
 .log li { margin: 4px 0; font-size: 14px; }
 code { font-size: 12px; color: var(--muted); }
+.banner { background: var(--failed); color: var(--failed-ink); border: 1px solid #f0b8b0; border-radius: 10px; padding: 12px 18px; margin-bottom: 14px; }
+.banner strong { display: block; margin-bottom: 4px; }
+.banner ul { margin: 4px 0 0; padding-left: 20px; }
+.err { display: block; color: var(--failed-ink); font-size: 12px; margin-top: 4px; max-width: 220px; }

@@ -4,10 +4,11 @@
 //   npm run ajo -- pay <round> [member ...]                             pay a round (all payers, or the ones named)
 //   npm run ajo -- autopay                                              pay everything due for autopay members
 //   npm run ajo -- balances                                             each member's spendable Fiber balance
+//   npm run ajo -- check                                                can every member pay right now? says what to fix
 
 import { readFileSync } from "node:fs";
 import { allRounds, memberTotals, payersOf, validateGroup, type Group } from "./ajo.js";
-import { Engine } from "./engine.js";
+import { Engine, health } from "./engine.js";
 import { FiberClient, SHANNONS_PER_CKB } from "./fiber.js";
 import { Ledger, loadGroup, saveGroup } from "./store.js";
 
@@ -83,12 +84,26 @@ const commands: Record<string, () => unknown> = {
   pay: () => pay(rest),
   autopay: () => new Engine(loadGroup(), new Ledger()).autopay().then(status),
   balances,
+  check,
 };
 if (!cmd || !commands[cmd]) {
-  console.log("usage: ajo init|status|pay <round> [member...]|autopay|balances");
+  console.log("usage: ajo init|status|pay <round> [member...]|autopay|balances|check");
   process.exit(1);
 }
 Promise.resolve(commands[cmd]()).catch((e) => {
   console.error(`error: ${e.message}`);
   process.exit(1);
 });
+
+async function check() {
+  const g = loadGroup();
+  const engine = new Engine(g, new Ledger());
+  let bad = 0;
+  for (const h of await health(engine, g)) {
+    const m = g.members.find((x) => x.id === h.id)!;
+    const bal = h.spendable ? ` (spendable ${ckb(BigInt(h.spendable))})` : "";
+    console.log(`${m.name.padEnd(8)} ${h.ok ? "OK" : "PROBLEM: " + h.problem}${bal}`);
+    if (!h.ok) bad++;
+  }
+  if (bad) process.exitCode = 1;
+}

@@ -40,6 +40,25 @@ npm run ajo -- status                      # or check from the terminal
 `group.example.json` sets 10 CKB per round, a round every 2 minutes, and autopay off for Dami,
 so the demo shows one member paying late with the Pay button.
 
+## Setting up on a new machine
+
+Each machine makes its own node keys, so it needs its own testnet CKB. Nothing here is shared with the
+machine that wrote this README.
+
+```bash
+fiber/new-node.sh hub 8237                 # the routing hub (skips nodes that already exist)
+fiber/start-node.sh hub &                  # and the four members, as above
+fiber/balance.sh                           # shows each node's address and on-chain CKB
+```
+
+Claim testnet CKB at https://faucet.nervos.org for **every address `balance.sh` prints**: the hub needs
+about 1,002 CKB per member channel (so about 4,010 CKB), each member about 101 CKB. Wait until
+`balance.sh` shows the CKB, then run `fiber/open-member-channel.sh` for each member. It checks both
+wallets first and stops with the node's own error if funding fails.
+
+Before a demo, run `npm run ajo -- check`: it says, per member, whether the node is up, a channel is
+open and the balance covers a contribution. The status page shows the same as a red banner.
+
 ## What is real, and what is not
 
 | Part | Status |
