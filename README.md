@@ -17,6 +17,8 @@ Status: a working demo on CKB **testnet**: one group, four member nodes and real
 
 ![Status page: the current round, the rounds grid, the Outstanding panel and the payment record with Fiber payment hashes](docs/screenshot.png)
 
+Demo video: [docs/video/ajo-demo.mp4](docs/video/ajo-demo.mp4) (about 3 minutes, captions; narration script in [docs/video/narration.md](docs/video/narration.md)).
+
 ## How it works
 
 - **Group.** The group has members, a contribution (10 CKB in the demo), a payout order and a round length

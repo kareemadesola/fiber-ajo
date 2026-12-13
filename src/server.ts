@@ -125,7 +125,7 @@ else {
     }
   };
   keepNodesUp();
-  setInterval(keepNodesUp, 60_000);
+  setInterval(keepNodesUp, Number(process.env.NODE_CHECK_EVERY_MS ?? 60_000));
 }
 
 if (!DEMO_KEY && HOST !== "127.0.0.1" && HOST !== "localhost") {

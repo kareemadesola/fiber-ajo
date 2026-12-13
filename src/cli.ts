@@ -29,10 +29,11 @@ async function init(args: string[]) {
   }
   saveGroup(group);
   // A new group starts with an empty record; the old one is kept as data/ledger-<time>.jsonl.
-  const archived = new Ledger().archive();
+  const old = new Ledger();
+  const archived = old.all().length ? old.archive() : undefined;
   console.log(`\nGroup "${group.name}": ${group.members.length} members, ${ckb(group.contribution)} each per round, ` +
     `a round every ${cfg.roundEveryMinutes} min, round 1 due ${time(group.startAt)}.`);
-  console.log(`Old payment record moved to ${archived}.`);
+  if (archived) console.log(`Old payment record moved to ${archived}.`);
   console.log("If the server is running, restart it (or press Reset demo on the page instead of running init).");
 }
 
