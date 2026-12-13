@@ -42,6 +42,9 @@ export interface ContributionRecord {
   status: RecordStatus;
   paymentHash?: string;
   at: number;
+  /** For a failed attempt: a plain sentence saying why (see reasons.ts). */
+  reason?: string;
+  /** For a failed attempt: the node's raw error text, kept for debugging. */
   error?: string;
 }
 
@@ -54,7 +57,7 @@ export interface RoundView {
   pot: bigint;
   collected: bigint;
   complete: boolean;
-  contributions: { from: string; state: ContributionState; paymentHash?: string; at?: number; error?: string }[];
+  contributions: { from: string; state: ContributionState; paymentHash?: string; at?: number; reason?: string; error?: string }[];
 }
 
 export function validateGroup(g: Group): string[] {
@@ -114,7 +117,7 @@ export function roundView(g: Group, records: readonly ContributionRecord[], roun
   const payers = payersOf(g, round);
   const contributions = payers.map((from) => {
     const { state, record } = contributionState(g, records, round, from, now);
-    return { from, state, paymentHash: record?.paymentHash, at: record?.at, error: record?.error };
+    return { from, state, paymentHash: record?.paymentHash, at: record?.at, reason: record?.reason, error: record?.error };
   });
   const paid = contributions.filter((c) => c.state === "paid").length;
   return {
@@ -154,4 +157,38 @@ export function memberTotals(g: Group, records: readonly ContributionRecord[], n
     }
   }
   return totals;
+}
+
+/** The group file people edit (group.example.json): amounts in CKB, interval in minutes. */
+export interface GroupConfig {
+  id: string;
+  name: string;
+  contributionCkb: number;
+  roundEveryMinutes: number;
+  members: Member[];
+  payoutOrder: string[];
+}
+
+/** Build a group from its config, with round 1 due at startAt. Keys already known are kept. */
+export function groupFromConfig(cfg: GroupConfig, startAt: number, knownPubkeys: Record<string, string> = {}): Group {
+  const group: Group = {
+    id: cfg.id,
+    name: cfg.name,
+    contribution: BigInt(Math.round(cfg.contributionCkb * 1e8)),
+    members: cfg.members.map((m) => ({ ...m, pubkey: m.pubkey ?? knownPubkeys[m.id] })),
+    payoutOrder: [...cfg.payoutOrder],
+    startAt,
+    roundEveryMs: Math.round(cfg.roundEveryMinutes * 60_000),
+  };
+  const errors = validateGroup(group);
+  if (!Number.isFinite(startAt)) errors.push("bad start time");
+  if (errors.length) throw new Error(errors.join("; "));
+  return group;
+}
+
+/** One line per payment attempt for the Payment record: the latest status of each attempt, newest first. */
+export function paymentLog(records: readonly ContributionRecord[]): ContributionRecord[] {
+  const byAttempt = new Map<string, ContributionRecord>();
+  records.forEach((r, i) => byAttempt.set(r.paymentHash ?? `nohash:${i}`, r));
+  return [...byAttempt.values()].sort((a, b) => b.at - a.at);
 }

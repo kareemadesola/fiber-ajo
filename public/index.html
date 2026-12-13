@@ -12,8 +12,23 @@
       <h1 id="name">Ajo</h1>
       <p id="sub" class="muted"></p>
     </div>
-    <p class="note">Every contribution goes straight from one member's Fiber wallet to that round's recipient. Nobody holds a pot.</p>
+    <div class="head-right">
+      <p class="note">Every contribution goes straight from one member's Fiber wallet to that round's recipient. Nobody holds a pot.</p>
+      <button id="reset-open" class="ghost">Reset demo</button>
+    </div>
   </header>
+
+  <section id="reset" class="card confirm" hidden>
+    <strong>Start a fresh cycle?</strong>
+    <p>Round 1 starts now and the payment record is cleared (the old one is kept on the server).
+      Channels and wallet balances are not changed.</p>
+    <ul id="reset-warn" class="warn"></ul>
+    <p id="reset-key-row" hidden><label>Demo key <input id="reset-key" type="password" autocomplete="off"></label></p>
+    <p><button id="reset-go">Yes, reset</button> <button id="reset-cancel" class="ghost">Cancel</button>
+      <span id="reset-msg" class="msg"></span></p>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
 
   <section id="health" class="banner" hidden></section>
 
@@ -30,13 +45,20 @@
   </section>
 
   <section>
+    <h2>Outstanding</h2>
+    <div id="outstanding" class="card"></div>
+  </section>
+
+  <section>
     <h2>Members</h2>
     <div id="members" class="members"></div>
   </section>
 
   <section>
     <h2>Payment record</h2>
-    <ol id="log" class="log"></ol>
+    <p class="muted small">Every attempt, newest first. Each hash is a real Fiber payment: look it up with
+      <code>get_payment</code> on the payer's node.</p>
+    <div class="table-wrap"><table id="log" class="log-table"></table></div>
   </section>
 
   <script src="app.js"></script>

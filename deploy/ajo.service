@@ -1,0 +1,21 @@
+# systemd unit: runs the Ajo server, which starts and watches the Fiber nodes itself.
+# Install (as the user that owns the repo, on the server):
+#   mkdir -p ~/.config/systemd/user && cp deploy/ajo.service ~/.config/systemd/user/
+#   edit WorkingDirectory below if the repo is not in ~/fiber-ajo
+#   systemctl --user daemon-reload && systemctl --user enable --now ajo
+#   sudo loginctl enable-linger $USER     # keep it running after logout and start it at boot
+[Unit]
+Description=Ajo over Fiber (web server + Fiber testnet nodes)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/fiber-ajo
+ExecStart=/usr/bin/env npm start
+Restart=always
+RestartSec=5
+# Only the web server stops on restart; the Fiber nodes keep running and are reused.
+KillMode=process
+Environment=HOST=127.0.0.1 PORT=8090
+
+[Install]
+WantedBy=default.target

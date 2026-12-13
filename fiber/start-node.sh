@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
 # Start a local Fiber testnet node.
-# Usage: ./fiber/start-node.sh <member>
-# Logs go to fiber/nodes/<name>/fnn.log
+# Usage: ./fiber/start-node.sh <member>        (folder fiber/nodes/<member>)
+#        ./fiber/start-node.sh /path/to/node   (any node folder; its password is ../.password)
+# Logs go to <node folder>/fnn.log
 set -euo pipefail
 
-NAME="${1:?usage: start-node.sh <member>}"
+NAME="${1:?usage: start-node.sh <member>|<node folder>}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
-NODE_DIR="$HERE/nodes/$NAME"
-PW_FILE="$HERE/nodes/.password"
+case "$NAME" in
+  */*) NODE_DIR="$(cd "$NAME" 2>/dev/null && pwd || echo "$NAME")" ;;
+  *)   NODE_DIR="$HERE/nodes/$NAME" ;;
+esac
+NODES="$(dirname "$NODE_DIR")"
+PW_FILE="${FIBER_PASSWORD_FILE:-$NODES/.password}"
 
 [ -d "$NODE_DIR" ] || { echo "No node folder: $NODE_DIR" >&2; exit 1; }
 
@@ -16,7 +21,7 @@ PW_FILE="$HERE/nodes/.password"
 # the file already exists, so two nodes starting at once can never end up with
 # different passwords (that race once made a node's key undecryptable).
 if [ ! -f "$PW_FILE" ]; then
-  tmp="$(mktemp "$HERE/nodes/.password.XXXXXX")"
+  tmp="$(mktemp "$NODES/.password.XXXXXX")"
   chmod 600 "$tmp"
   python3 -c "import secrets;print(secrets.token_urlsafe(24),end='')" > "$tmp"
   ln "$tmp" "$PW_FILE" 2>/dev/null || true

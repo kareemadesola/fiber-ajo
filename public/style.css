@@ -37,3 +37,25 @@ code { font-size: 12px; color: var(--muted); }
 .banner strong { display: block; margin-bottom: 4px; }
 .banner ul { margin: 4px 0 0; padding-left: 20px; }
 .err { display: block; color: var(--failed-ink); font-size: 12px; margin-top: 4px; max-width: 220px; }
+
+.head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+button.ghost { background: transparent; color: var(--accent); }
+.confirm { margin-bottom: 14px; border-color: var(--due-ink); }
+.confirm input { font: inherit; padding: 2px 6px; margin-left: 6px; }
+.warn { margin: 6px 0; padding-left: 20px; color: var(--due-ink); }
+.warn:empty { display: none; }
+.msg { margin-left: 8px; font-size: 14px; }
+.msg.bad { color: var(--failed-ink); }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); max-width: 560px; padding: 10px 16px; border-radius: 8px;
+  background: var(--ink); color: #fff; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.2); z-index: 10; }
+.toast.bad { background: var(--failed-ink); }
+.small { font-size: 13px; margin: 0 0 8px; }
+.log-table td, .log-table th { font-size: 14px; padding: 7px 10px; white-space: nowrap; }
+.log-table td.why { white-space: normal; min-width: 220px; }
+.log-table details { font-size: 12px; color: var(--muted); }
+.log-table details summary { cursor: pointer; }
+.log-table details pre { white-space: pre-wrap; word-break: break-all; margin: 4px 0 0; max-width: 420px; }
+button.copy { padding: 0 6px; margin-left: 4px; font-size: 12px; background: transparent; color: var(--accent); }
+.owed { margin: 0; padding-left: 20px; }
+.owed li { margin: 3px 0; }
+@media (max-width: 640px) { body { padding: 14px; } .head-right { align-items: flex-start; } }

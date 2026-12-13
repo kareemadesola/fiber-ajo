@@ -1,7 +1,7 @@
 // Files on disk: the group definition (data/group.json) and an append-only
 // ledger of every payment attempt (data/ledger.jsonl). Both survive restarts.
 
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import type { ContributionRecord, Group } from "./ajo.js";
 
@@ -40,5 +40,17 @@ export class Ledger {
 
   all(): readonly ContributionRecord[] {
     return this.records;
+  }
+
+  /**
+   * Move this ledger's file aside (ledger-<time>.jsonl), so the next Ledger starts
+   * empty. Nothing is deleted. A payment that finishes after the move is still
+   * written here, in the archived file, never in the new cycle's record.
+   */
+  archive(now = Date.now()): string {
+    const to = this.file.replace(/\.jsonl$/, `-${new Date(now).toISOString().replace(/[:.]/g, "-")}.jsonl`);
+    if (existsSync(this.file)) renameSync(this.file, to);
+    this.file = to;
+    return to;
   }
 }

@@ -5,9 +5,10 @@
 //   npm run ajo -- autopay                                              pay everything due for autopay members
 //   npm run ajo -- balances                                             each member's spendable Fiber balance
 //   npm run ajo -- check                                                can every member pay right now? says what to fix
+//   npm run ajo -- topup [ckb=100]                                      the hub tops each member's channel back up to this
 
 import { readFileSync } from "node:fs";
-import { allRounds, memberTotals, payersOf, validateGroup, type Group } from "./ajo.js";
+import { allRounds, groupFromConfig, memberTotals, payersOf, type GroupConfig } from "./ajo.js";
 import { Engine, health } from "./engine.js";
 import { FiberClient, SHANNONS_PER_CKB } from "./fiber.js";
 import { Ledger, loadGroup, saveGroup } from "./store.js";
@@ -18,26 +19,21 @@ const time = (ms: number) => new Date(ms).toLocaleString("en-GB", { hour12: fals
 async function init(args: string[]) {
   const file = args.find((a) => !a.startsWith("--")) ?? "group.example.json";
   const startArg = args.includes("--start") ? args[args.indexOf("--start") + 1] : "now";
-  const cfg = JSON.parse(readFileSync(file, "utf8"));
-  const group: Group = {
-    id: cfg.id,
-    name: cfg.name,
-    contribution: BigInt(Math.round(cfg.contributionCkb * 1e8)),
-    members: cfg.members,
-    payoutOrder: cfg.payoutOrder,
-    startAt: startArg === "now" ? Date.now() : Date.parse(startArg),
-    roundEveryMs: cfg.roundEveryMinutes * 60_000,
-  };
-  const errors = validateGroup(group);
-  if (Number.isNaN(group.startAt)) errors.push(`bad --start time: ${startArg}`);
-  if (errors.length) throw new Error(errors.join("; "));
+  const cfg = JSON.parse(readFileSync(file, "utf8")) as GroupConfig;
+  const startAt = startArg === "now" ? Date.now() : Date.parse(startArg);
+  if (Number.isNaN(startAt)) throw new Error(`bad --start time: ${startArg}`);
+  const group = groupFromConfig(cfg, startAt);
   for (const m of group.members) {
     m.pubkey = (await new FiberClient(m.rpcUrl).nodeInfo()).pubkey;
     console.log(`${m.name.padEnd(8)} ${m.pubkey.slice(0, 20)}...  autopay ${m.autopay ? "on" : "off"}`);
   }
   saveGroup(group);
+  // A new group starts with an empty record; the old one is kept as data/ledger-<time>.jsonl.
+  const archived = new Ledger().archive();
   console.log(`\nGroup "${group.name}": ${group.members.length} members, ${ckb(group.contribution)} each per round, ` +
     `a round every ${cfg.roundEveryMinutes} min, round 1 due ${time(group.startAt)}.`);
+  console.log(`Old payment record moved to ${archived}.`);
+  console.log("If the server is running, restart it (or press Reset demo on the page instead of running init).");
 }
 
 function status() {
@@ -85,9 +81,10 @@ const commands: Record<string, () => unknown> = {
   autopay: () => new Engine(loadGroup(), new Ledger()).autopay().then(status),
   balances,
   check,
+  topup: () => topup(rest),
 };
 if (!cmd || !commands[cmd]) {
-  console.log("usage: ajo init|status|pay <round> [member...]|autopay|balances|check");
+  console.log("usage: ajo init|status|pay <round> [member...]|autopay|balances|check|topup [ckb]");
   process.exit(1);
 }
 Promise.resolve(commands[cmd]()).catch((e) => {
@@ -106,4 +103,21 @@ async function check() {
     if (!h.ok) bad++;
   }
   if (bad) process.exitCode = 1;
+}
+
+/** After a failed or partial cycle a member can be left short. The hub sends each one the difference. */
+async function topup(args: string[]) {
+  const g = loadGroup();
+  const target = BigInt(Math.round(Number(args[0] ?? 100) * 1e8));
+  const hub = new FiberClient(`http://127.0.0.1:${process.env.HUB_PORT ?? 8237}`);
+  for (const m of g.members) {
+    const have = await new FiberClient(m.rpcUrl).outboundBalance();
+    if (have >= target) {
+      console.log(`${m.name.padEnd(8)} has ${ckb(have)}, nothing to do`);
+      continue;
+    }
+    const { paymentHash } = await hub.keysend(m.pubkey!, target - have);
+    const s = await hub.waitForPayment(paymentHash);
+    console.log(`${m.name.padEnd(8)} had ${ckb(have)}, hub sent ${ckb(target - have)}: ${s.status}${s.failedError ? ` (${s.failedError})` : ""}`);
+  }
 }

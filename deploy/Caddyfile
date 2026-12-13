@@ -1,0 +1,5 @@
+# Caddy in front of the Ajo server: HTTPS on the public name, nothing else exposed.
+# Only ports 80 and 443 are open on the server. Fiber RPC ports (8237-8277) stay on 127.0.0.1.
+ajo.example.org {
+	reverse_proxy 127.0.0.1:8090
+}

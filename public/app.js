@@ -10,7 +10,37 @@ const el = (tag, attrs = {}, ...kids) => {
   return e;
 };
 
-let state, balances = {};
+let state, balances = {}, config = { resetNeedsKey: false };
+
+// Messages appear on the page; alert() and confirm() are blocked on many hosted pages.
+let toastTimer;
+function toast(text, bad = false) {
+  const t = document.getElementById("toast");
+  t.textContent = text;
+  t.className = bad ? "toast bad" : "toast";
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.hidden = true), bad ? 9000 : 4000);
+}
+
+// Old records stored "reason: raw" in error; new ones have a separate reason.
+const reasonOf = (x) => x.reason ?? (x.error ? x.error.split(": ")[0] : "");
+const shortHash = (h) => (h.length > 16 ? `${h.slice(0, 8)}...${h.slice(-6)}` : h);
+
+async function copy(text, btn) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = el("textarea");
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  btn.textContent = "copied";
+  setTimeout(() => (btn.textContent = "copy"), 1500);
+}
 
 async function refresh() {
   try {
@@ -31,9 +61,10 @@ async function pay(round, member, btn) {
   btn.textContent = "Paying...";
   const r = await fetch(`/api/rounds/${round}/pay/${member}`, { method: "POST" });
   const body = await r.json().catch(() => ({}));
-  if (!r.ok) alert(body.error ?? `Server error ${r.status}`);
-  else if (body.result === "failed") alert(`Payment failed: ${(body.error ?? "unknown error").split(": ")[0]}\n\n${body.error ?? ""}`);
+  if (!r.ok) toast(body.error ?? `Server error ${r.status}`, true);
+  else if (body.result === "failed") toast(`${nameOf(member)}'s payment failed. ${body.reason ?? reasonOf(body)}`, true);
   else if (body.result === "skipped") btn.textContent = "Still sending...";
+  else if (body.result === "paid") toast(`${nameOf(member)} paid round ${round}.`);
   await refresh();
   refreshBalances();
 }
@@ -84,7 +115,7 @@ function render() {
       }
       const c = r.contributions.find((x) => x.from === m.id);
       const cell = el("td", {}, el("span", { class: `pill ${c.state}`, title: c.error ?? c.paymentHash ?? "" }, c.state));
-      if (c.state === "failed" && c.error) cell.append(el("small", { class: "err", title: c.error }, c.error.split(": ")[0]));
+      if (c.state === "failed" && c.error) cell.append(el("small", { class: "err", title: c.error }, reasonOf(c)));
       if (c.state === "due" || c.state === "failed") {
         const b = el("button", {}, "Pay");
         b.onclick = () => pay(r.round, m.id, b);
@@ -95,8 +126,27 @@ function render() {
     grid.append(row);
   }
 
+  renderOutstanding();
   renderMembers();
   renderLog();
+}
+
+// Who has not paid a round that is already due.
+function renderOutstanding() {
+  const box = document.getElementById("outstanding");
+  const owed = state.rounds.filter((r) => r.dueAt <= state.now).flatMap((r) =>
+    r.contributions.filter((c) => c.state !== "paid").map((c) => ({ ...c, round: r.round, to: r.recipient, dueAt: r.dueAt })));
+  box.replaceChildren();
+  if (!owed.length) {
+    box.append(el("p", { class: "muted" }, "Nobody owes anything right now."));
+    return;
+  }
+  box.append(el("ul", { class: "owed" }, ...owed.map((o) => {
+    const late = Math.max(0, Math.round((state.now - o.dueAt) / 1000));
+    const lateText = late >= 120 ? `${Math.round(late / 60)} min late` : `${late} s late`;
+    const what = o.state === "paying" ? "payment being sent" : o.state === "failed" ? `last try failed: ${reasonOf(o)}` : "not paid yet";
+    return el("li", {}, el("strong", {}, nameOf(o.from)), ` owes ${nameOf(o.to)} ${fmt(state.group.contribution)} for round ${o.round} - ${lateText}, ${what}`);
+  })));
 }
 
 function renderMembers() {
@@ -116,16 +166,25 @@ function renderMembers() {
 
 function renderLog() {
   const log = document.getElementById("log");
-  log.replaceChildren();
-  const items = state.rounds.flatMap((r) =>
-    r.contributions.filter((c) => c.state === "paid").map((c) => ({ ...c, round: r.round, to: r.recipient })));
-  items.sort((a, b) => b.at - a.at);
-  for (const i of items) {
-    log.append(el("li", {},
-      `${clock(i.at)}  ${nameOf(i.from)} paid ${nameOf(i.to)} ${fmt(state.group.contribution)} (round ${i.round})  `,
-      el("code", {}, `${i.paymentHash.slice(0, 18)}...`)));
+  log.replaceChildren(el("tr", {}, ...["Time", "Round", "From", "To", "Amount", "Status", "Payment hash", "Reason"].map((h) => el("th", {}, h))));
+  for (const r of state.records) {
+    const hash = el("td", {});
+    if (r.paymentHash) {
+      const b = el("button", { class: "copy", title: "Copy the full hash" }, "copy");
+      b.onclick = () => copy(r.paymentHash, b);
+      hash.append(el("code", { title: r.paymentHash }, shortHash(r.paymentHash)), b);
+    } else hash.append(el("span", { class: "muted" }, "none"));
+    const why = el("td", { class: "why" });
+    if (r.status === "failed") {
+      why.append(reasonOf(r));
+      if (r.error) why.append(el("details", {}, el("summary", {}, "node error"), el("pre", {}, r.error)));
+    }
+    const label = r.status === "pending" ? "paying" : r.status;
+    log.append(el("tr", {},
+      el("td", {}, clock(r.at)), el("td", {}, String(r.round)), el("td", {}, nameOf(r.from)), el("td", {}, nameOf(r.to)),
+      el("td", {}, fmt(r.amount)), el("td", {}, el("span", { class: `pill ${label}` }, label)), hash, why));
   }
-  if (!items.length) log.append(el("li", { class: "muted" }, "No payments yet."));
+  if (!state.records.length) log.append(el("tr", {}, el("td", { colspan: "8", class: "muted" }, "No payments yet.")));
 }
 
 async function refreshHealth() {
@@ -137,6 +196,44 @@ async function refreshHealth() {
   box.replaceChildren(el("strong", {}, "Some members cannot pay right now"),
     el("ul", {}, ...bad.map((h) => el("li", {}, `${nameOf(h.id)}: ${h.problem}`))));
 }
+
+// Reset demo: an in-page confirmation, with a warning for members who could run short.
+async function openReset() {
+  const panel = document.getElementById("reset");
+  panel.hidden = false;
+  document.getElementById("reset-msg").textContent = "";
+  document.getElementById("reset-key-row").hidden = !config.resetNeedsKey;
+  const warn = document.getElementById("reset-warn");
+  warn.replaceChildren(el("li", { class: "muted" }, "Checking each member's channel balance..."));
+  const list = (await (await fetch("/api/health")).json().catch(() => null)) ?? [];
+  warn.replaceChildren(...list.filter((h) => !h.ok || h.short).map((h) => el("li", {},
+    `${nameOf(h.id)}: ` + (h.ok ? `has ${fmt(h.spendable)}, may need up to ${fmt(h.needed)} before being paid back. Top up with: npm run ajo -- topup` : h.problem))));
+}
+
+async function doReset() {
+  const msg = document.getElementById("reset-msg");
+  const go = document.getElementById("reset-go");
+  go.disabled = true;
+  msg.className = "msg";
+  msg.textContent = "Resetting...";
+  const r = await fetch("/api/reset", { method: "POST", headers: { "x-demo-key": document.getElementById("reset-key").value } });
+  const body = await r.json().catch(() => ({}));
+  go.disabled = false;
+  if (!r.ok) {
+    msg.className = "msg bad";
+    msg.textContent = body.error ?? `Server error ${r.status}`;
+    return;
+  }
+  document.getElementById("reset").hidden = true;
+  toast("New cycle started. Round 1 is due now.");
+  await refresh();
+  refreshBalances();
+}
+
+document.getElementById("reset-open").onclick = openReset;
+document.getElementById("reset-cancel").onclick = () => (document.getElementById("reset").hidden = true);
+document.getElementById("reset-go").onclick = doReset;
+fetch("/api/config").then((r) => r.json()).then((c) => (config = c)).catch(() => {});
 
 refresh().then(refreshHealth);
 refreshBalances();
