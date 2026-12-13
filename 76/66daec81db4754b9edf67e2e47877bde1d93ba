@@ -1,0 +1,32 @@
+scripts/demo/record.mjs
+  s_0bab4332dc9389::t_e833570c869ff4 80-81
+  s_0bab4332dc9389::t_3f7af0e6e4b897 2-3,5,8,16,38-58,64-68,70-72,79,85-86,89,91-93,95-96,99,103-104,109,111-113,115-116,118-119,141-146,159,163,165,168-172,174-185,187-193,195-200,202,205-214,216-238,240-273,275-286,288,290
+  s_0bab4332dc9389::t_6e97f032642db4 204
+scripts/demo/make-video.sh
+  s_0bab4332dc9389::t_17b6611dfa7e99 2-5,17-22
+docs/video/narration.md
+  s_0bab4332dc9389::t_c349896b16d43c 1-2,6-14,24-27
+  s_0bab4332dc9389::t_ab05ffe6dd3ce3 3-5,15-23
+README.md
+  s_0bab4332dc9389::t_dc919e63b0af96 20-21
+src/server.ts
+  s_0bab4332dc9389::t_73657535094ba4 128
+src/cli.ts
+  s_0bab4332dc9389::t_6e97f032642db4 32-33,36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "7666daec81db4754b9edf67e2e47877bde1d93ba",
+  "prompts": {},
+  "sessions": {
+    "s_0bab4332dc9389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63d4a508-606b-408e-bf3a-376281f3a365",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kadesola <kadesola@gmail.com>"
+    }
+  }
+}
