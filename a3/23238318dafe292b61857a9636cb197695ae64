@@ -1,0 +1,74 @@
+ROADMAP.md
+  s_0bab4332dc9389::t_7f3c5a4d3e5465 1-28
+public/style.css
+  s_0bab4332dc9389::t_04190e5f04b93a 40-61
+.gitattributes
+  s_0bab4332dc9389::t_469ac00a9fb078 1-2
+LIMITATIONS.md
+  s_0bab4332dc9389::t_5066ec0840672d 1-26
+README.md
+  s_0bab4332dc9389::t_daac6ff0bb35fb 3,5-18,22-32,34,36-48,50-56,58,60-66,69,71-78,80,83,86-93,95-100,102-122,126-168
+src/nodes.ts
+  s_0bab4332dc9389::t_aeb6d1cf919d90 1-80
+deploy/ajo.service
+  s_0bab4332dc9389::t_5e330706e6ccba 1-21
+public/index.html
+  s_0bab4332dc9389::t_04190e5f04b93a 15-18,21-32,47-51,59-61
+setup.sh
+  s_0bab4332dc9389::t_374f50395e3218 1-76
+src/server.ts
+  s_0bab4332dc9389::t_ea9e4c0a88704e 131-133
+  s_0bab4332dc9389::t_8333c96f01263e 2-3,5,9-10,12-13,17-23,26,28-29,31,36-41,45,62,68-69,75,80,83,86-100,109,127-130,134-135
+  s_0bab4332dc9389::t_364f71ffa96a57 117-126
+test/engine.test.ts
+  s_0bab4332dc9389::t_e733d9c0ed8ea6 1-18,20-23,25-43,45-65,69-71,73-86,91-124
+  s_0bab4332dc9389::t_fba101bac02f30 87-90
+  s_0bab4332dc9389::t_62d1b1765b2a3b 66-68,72
+  s_0bab4332dc9389::t_fbb64847b462e3 19,24,44
+public/app.js
+  s_0bab4332dc9389::t_f490667577a5bf 13-43,64-65,67,118,129,134-151,169-185,187,200-236
+  s_0bab4332dc9389::t_25f5913ac97f82 237
+src/ajo.ts
+  s_0bab4332dc9389::t_7e44d5b723d149 45-47,60,120,161-194
+src/engine.ts
+  s_0bab4332dc9389::t_b3fc1f52a16fc0 5,7,10-12,16,19-29,32,46-47,72,75,96-97,102,110-113,123-125,129
+deploy/Caddyfile
+  s_0bab4332dc9389::t_5e330706e6ccba 1-5
+src/store.ts
+  s_0bab4332dc9389::t_05ba1d275adddc 4,44-45,49,51,54
+  s_0bab4332dc9389::t_5efd33f3cb0f8a 46-48,50,52-53
+  s_0bab4332dc9389::t_2b6504fb010eaf 55
+fiber/start-node.sh
+  s_0bab4332dc9389::t_63362fc8c2b081 3-5,8,10-15,24
+src/cli.ts
+  s_0bab4332dc9389::t_c3beea0d229660 11,22-25,31-32,35-36
+  s_0bab4332dc9389::t_ab654fbc1b3cfe 8,84,87,107-122
+  s_0bab4332dc9389::t_1ec0d201b5f367 123
+.env.example
+  s_0bab4332dc9389::t_5e330706e6ccba 1-8
+ARCHITECTURE.md
+  s_0bab4332dc9389::t_0d282eea95af83 1-73
+src/session.ts
+  s_0bab4332dc9389::t_a5e2ae6208c124 1-3,5-35,38-49,51-60,77-78
+  s_0bab4332dc9389::t_364f71ffa96a57 4,36-37,50,61-76
+src/reasons.ts
+  s_0bab4332dc9389::t_653b0fe821da9b 1-2,8-9,11-13,15-24
+  s_0bab4332dc9389::t_fba101bac02f30 3-7,10
+  s_0bab4332dc9389::t_644322f25fdda0 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "a323238318dafe292b61857a9636cb197695ae64",
+  "prompts": {},
+  "sessions": {
+    "s_0bab4332dc9389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63d4a508-606b-408e-bf3a-376281f3a365",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kadesola <kadesola@gmail.com>"
+    }
+  }
+}
