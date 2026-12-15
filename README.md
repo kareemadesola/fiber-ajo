@@ -5,6 +5,7 @@
 ![tests](https://img.shields.io/badge/tests-14%20passing-2FA46A)
 ![network](https://img.shields.io/badge/network-Fiber%20(CKB)%20testnet-FFCC33)
 ![fnn](https://img.shields.io/badge/fnn-v0.10.1-5BA4FF)
+[![live](https://img.shields.io/badge/live-ajo.5--222--130--207.sslip.io-2FA46A)](https://ajo.5-222-130-207.sslip.io)
 ![stack](https://img.shields.io/badge/TypeScript%20·%20Node%2022%20·%20Hono-1f1f23)
 
 ### Savings circles across borders. **Every member pays the recipient directly. Nobody holds the pot.**
@@ -16,7 +17,7 @@ each contribution **straight from the payer's Fiber wallet to that round's recip
 members who turn on autopay, explains every failure in plain words, and keeps a record anyone can check against the
 nodes. Running on the **real Fiber testnet**.
 
-**[Watch the demo](docs/video/ajo-demo.mp4)** · **[Verify it yourself](#verify-it-yourself)** · **[What is real](#whats-real-vs-simulated--the-honesty-table)** · **[Run it locally](#run-it-locally)**
+**[Live demo](https://ajo.5-222-130-207.sslip.io)** · **[Watch the demo](docs/video/ajo-demo.mp4)** · **[Verify it yourself](#verify-it-yourself)** · **[What is real](#whats-real-vs-simulated--the-honesty-table)** · **[Run it locally](#run-it-locally)**
 
 Built for **Show Me the Use Case: the Fiber Network Product Hackathon** (December 2026).
 
@@ -287,7 +288,7 @@ Terminal tools: `npm run ajo -- status | check | balances | topup 100 | pay <rou
 
 ## Demo walkthrough for judges
 
-1. Open the page and press **Reset demo**, then **Yes, reset** (enter the demo key on the hosted version). The
+1. Open the page ([live version](https://ajo.5-222-130-207.sslip.io), or your local copy) and press **Reset demo**, then **Yes, reset** (enter the demo key on the hosted version). The
    confirmation lists any member whose balance might not cover a full cycle.
 2. Within about 5 seconds Bayo and Chidi pay Ada by autopay. The bar reaches 20 of 30 CKB and the record shows both
    payments with hashes.
