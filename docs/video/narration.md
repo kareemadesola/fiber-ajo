@@ -1,6 +1,6 @@
 # Demo video: narration script
 
-The video `docs/video/ajo-demo.mp4` runs about 3 min 10 s with captions and no sound. Read this over it (record the
+The video `docs/video/ajo-demo.mp4` runs about 3 min 20 s with captions and no sound. Read this over it (record the
 voice with OBS or Audacity, then mix it in), or record your own screen following the same steps. Times are
 approximate; each block matches one caption. If a block runs long, slow the video there or trim the words.
 
@@ -19,7 +19,7 @@ approximate; each block matches one caption. If a block runs long, slow the vide
 | 1:40 | Rounds 2 to 4, captions 7 and 8 | "The rounds keep turning. Each round a different member receives the full pot. Dami pays by hand, the others pay automatically. In the last round Dami receives." |
 | 2:20 | Members | "At the end, everyone paid 30 CKB and received 30 CKB. Wallet balances are back where they started, minus tiny routing fees. Nobody ever held the pot." |
 | 2:28 | Under the hood | "Under the hood, these are live answers from the Fiber nodes: the four members and the hub, Ada's open channel, and get_payment on the payer's node for a hash from the record, with status Success." |
-| 2:45 | Reset again, caption 9 | "A judge can start over at any time with Reset demo. On the hosted version it asks for a demo key." |
+| 2:45 | Start a new cycle, caption 9 | "A judge can start over at any time. Once a cycle is over, anyone can press Start a new cycle. While a cycle is still running, the hosted version asks for a demo key." |
 | 2:54 | What is real | "To be clear about what is real: the payments, channels, schedule, autopay, failure handling and Reset are all real on Fiber testnet. Simulated: the four members are nodes we run, not independent people, there is one group with no accounts, and testnet CKB has no value. Next we will move pots to the RUSD stablecoin, add invite links with hosted wallets so nobody runs a node, and add deposits or reputation for members who stop paying." |
 
 Recording checklist (from the team brief): 1080p, a clear microphone, close other windows and notifications, and

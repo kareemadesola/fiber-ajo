@@ -47,8 +47,10 @@ async function rpc(port, method, params = {}) {
 const ckb = (hex) => (Number(BigInt(hex)) / 1e8).toLocaleString("en-US", { maximumFractionDigits: 2 });
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 
-/** Stop Dami's Fiber node (only the fnn process using Dami's folder). */
+/** Stop Dami's Fiber node (only the fnn process using Dami's folder).
+ *  STOP_DAMI_CMD runs a command instead, e.g. over ssh when the nodes live on a server. */
 function stopDami() {
+  if (process.env.STOP_DAMI_CMD) { execSync(process.env.STOP_DAMI_CMD, { stdio: "inherit" }); return; }
   const lines = execSync("ps -eo pid=,args=").toString().split("\n");
   for (const l of lines) {
     const [pid, ...rest] = l.trim().split(/\s+/);
@@ -276,8 +278,10 @@ await sleep(17000);
 await ov("hideCard");
 await page.evaluate(() => window.scrollTo({ top: 0 }));
 await ov("caption", 9, "A judge can start over at any time",
-  "Reset demo begins a clean round 1. On the hosted version it asks for a demo key.");
-await page.click("#reset-open");
+  "Once a cycle is over, anyone can start a new one. While a cycle is running, the hosted version asks for a demo key.");
+await page.waitForSelector("#now button");
+await sleep(3000);
+await page.click("#now button");
 await page.waitForSelector("#reset:not([hidden])");
 await sleep(3500);
 await page.click("#reset-go");
