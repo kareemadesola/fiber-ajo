@@ -1,0 +1,24 @@
+README.md
+  s_0bab4332dc9389::t_72bf7a00972328 5,239,302,308
+src/session.ts
+  s_0bab4332dc9389::t_c12c1e8c101349 64-66,70-71
+  s_0bab4332dc9389::t_f8e1b7f26709ab 5
+test/engine.test.ts
+  s_0bab4332dc9389::t_9d17ea5fe1f67a 137-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "314cc6b151f6a7cf7cc35bb38456ac7baa1dac8a",
+  "prompts": {},
+  "sessions": {
+    "s_0bab4332dc9389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63d4a508-606b-408e-bf3a-376281f3a365",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kadesola <kadesola@gmail.com>"
+    }
+  }
+}
