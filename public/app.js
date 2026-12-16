@@ -84,6 +84,7 @@ function render() {
   // Headline: what is happening now.
   const now = document.getElementById("now");
   now.replaceChildren();
+  syncNow();
   const cur = currentRound();
   if (state.cycleOver) {
     const start = el("button", {}, "Start a new cycle");
@@ -205,10 +206,23 @@ async function refreshHealth() {
     el("ul", {}, ...bad.map((h) => el("li", {}, `${nameOf(h.id)}: ${h.problem}`))));
 }
 
+// While the reset confirmation is open after a cycle has ended, it replaces the
+// "cycle is over" card, so the two never show at once.
+function syncNow() {
+  const open = !document.getElementById("reset").hidden;
+  document.getElementById("now").hidden = open && Boolean(state?.cycleOver);
+}
+
+function closeReset() {
+  document.getElementById("reset").hidden = true;
+  syncNow();
+}
+
 // Reset demo: an in-page confirmation, with a warning for members who could run short.
 async function openReset() {
   const panel = document.getElementById("reset");
   panel.hidden = false;
+  syncNow();
   document.getElementById("reset-msg").textContent = "";
   config = (await (await fetch("/api/config")).json().catch(() => null)) ?? config;
   document.getElementById("reset-key-row").hidden = !config.resetNeedsKey;
@@ -233,14 +247,14 @@ async function doReset() {
     msg.textContent = body.error ?? `Server error ${r.status}`;
     return;
   }
-  document.getElementById("reset").hidden = true;
+  closeReset();
   toast("New cycle started. Round 1 is due now.");
   await refresh();
   refreshBalances();
 }
 
 document.getElementById("reset-open").onclick = openReset;
-document.getElementById("reset-cancel").onclick = () => (document.getElementById("reset").hidden = true);
+document.getElementById("reset-cancel").onclick = closeReset;
 document.getElementById("reset-go").onclick = doReset;
 fetch("/api/config").then((r) => r.json()).then((c) => (config = c)).catch(() => {});
 
