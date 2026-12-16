@@ -10,6 +10,9 @@ After=network-online.target
 
 [Service]
 WorkingDirectory=%h/fiber-ajo
+# KillMode=process (below) leaves child processes running on restart, including the old web server.
+# Stop that one first so the new server can take the port; the Fiber nodes are left alone.
+ExecStartPre=-/usr/bin/pkill -u %u -f [t]sx.*src/server.ts
 ExecStart=/usr/bin/env npm start
 Restart=always
 RestartSec=5

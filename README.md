@@ -2,7 +2,7 @@
 
 # Ajo over Fiber
 
-![tests](https://img.shields.io/badge/tests-14%20passing-2FA46A)
+![tests](https://img.shields.io/badge/tests-15%20passing-2FA46A)
 ![network](https://img.shields.io/badge/network-Fiber%20(CKB)%20testnet-FFCC33)
 ![fnn](https://img.shields.io/badge/fnn-v0.10.1-5BA4FF)
 [![live](https://img.shields.io/badge/live-ajo.5--222--130--207.sslip.io-2FA46A)](https://ajo.5-222-130-207.sslip.io)
@@ -93,7 +93,7 @@ A small payment engine and a shared status page for one savings group:
 5. **Every payment** is a Fiber keysend from the payer's own node to the recipient's node. The record shows round,
    payer, recipient, amount, time, status and the payment hash.
 6. **Failures** say why in plain words, and the **Outstanding** panel shows who owes whom and how late.
-7. **Reset demo** starts a clean cycle from the page, with no terminal. It is protected by a demo key when hosted.
+7. **Reset demo** starts a clean cycle from the page, with no terminal. When hosted, a running cycle is protected by a demo key; once a cycle is over, anyone can start the next one.
 
 ## Verify it yourself
 
@@ -224,7 +224,7 @@ What testnet taught us, and the choices we would defend:
 | `GET /api/health` | Per member: node up, channel open, balance covers one contribution and a full cycle |
 | `POST /api/rounds/:round/pay/:member` | Pay one contribution now (the Pay button) |
 | `GET /api/config` | Whether Reset needs a key |
-| `POST /api/reset` | Start a fresh cycle now (header `x-demo-key` when `AJO_DEMO_KEY` is set) |
+| `POST /api/reset` | Start a fresh cycle now (header `x-demo-key` when `AJO_DEMO_KEY` is set and the current cycle is still running) |
 
 ## What's real vs simulated: the honesty table
 
@@ -236,7 +236,7 @@ What testnet taught us, and the choices we would defend:
 | Payment record with hashes you can look up on the node | **Real** |
 | Failure reasons from the node's own errors, Outstanding panel, Reset | **Real** |
 | Nodes started and reconnected automatically | **Real** |
-| 14 automated tests | **Real** |
+| 15 automated tests | **Real** |
 | The four members | **Simulated**: four nodes we run on one machine, not independent people. The server asks each node to pay. |
 | Starting balances | **Simulated**: the hub sent each member 100 CKB after opening their channel. |
 | Accounts, login, invites | **Not built** |
@@ -288,7 +288,7 @@ Terminal tools: `npm run ajo -- status | check | balances | topup 100 | pay <rou
 
 ## Demo walkthrough for judges
 
-1. Open the page ([live version](https://ajo.5-222-130-207.sslip.io), or your local copy) and press **Reset demo**, then **Yes, reset** (enter the demo key on the hosted version). The
+1. Open the page ([live version](https://ajo.5-222-130-207.sslip.io), or your local copy) and press **Reset demo**, then **Yes, reset** (on the hosted version, the demo key is needed only while a cycle is still running; after it ends, press **Start a new cycle**). The
    confirmation lists any member whose balance might not cover a full cycle.
 2. Within about 5 seconds Bayo and Chidi pay Ada by autopay. The bar reaches 20 of 30 CKB and the record shows both
    payments with hashes.
@@ -299,13 +299,13 @@ Terminal tools: `npm run ajo -- status | check | balances | topup 100 | pay <rou
 ## Tests
 
 ```bash
-npm test     # 14 tests
+npm test     # 15 tests
 ```
 
 They cover the round and payout rules and full-cycle totals; that a failed attempt stores its plain reason and the
 raw node error; that a paid attempt keeps its hash and the record shows it once; that nothing is paid twice or
 before its round; that real fnn error texts map to the right sentences; and that Reset starts a clean round 1, keeps
-the old record and lets autopay run straight away.
+the old record and lets autopay run straight away; and that a cycle counts as over (so anyone may start the next one) only after its last round has had its full interval.
 
 ## Docs
 

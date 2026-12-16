@@ -60,6 +60,16 @@ export class Session {
     return { group, archived };
   }
 
+  /**
+   * True once the cycle's time is over: every round has been due for a full interval.
+   * A finished cycle can be restarted without the demo key, because a restart can no longer
+   * interrupt anyone's round.
+   */
+  cycleOver(now = Date.now()): boolean {
+    const g = this.group;
+    return now >= g.startAt + g.payoutOrder.length * g.roundEveryMs;
+  }
+
   /** Look up node keys the group file is missing (first run). Returns how many were found. */
   async fillPubkeys(): Promise<number> {
     let found = 0;

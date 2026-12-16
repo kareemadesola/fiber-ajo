@@ -85,7 +85,15 @@ function render() {
   const now = document.getElementById("now");
   now.replaceChildren();
   const cur = currentRound();
-  if (!cur) {
+  if (state.cycleOver) {
+    const start = el("button", {}, "Start a new cycle");
+    start.onclick = openReset;
+    now.append(
+      el("h2", {}, cur ? "This cycle's time is over" : "Cycle complete"),
+      el("p", {}, cur ? "The last round has ended. Start a new cycle to watch the payments again." : "Every member has received the pot once. Start a new cycle to watch the payments again."),
+      start,
+    );
+  } else if (!cur) {
     now.append(el("h2", {}, "Cycle complete"), el("p", {}, "Every member has received the pot once."));
   } else {
     const paid = cur.contributions.filter((c) => c.state === "paid").length;
@@ -202,6 +210,7 @@ async function openReset() {
   const panel = document.getElementById("reset");
   panel.hidden = false;
   document.getElementById("reset-msg").textContent = "";
+  config = (await (await fetch("/api/config")).json().catch(() => null)) ?? config;
   document.getElementById("reset-key-row").hidden = !config.resetNeedsKey;
   const warn = document.getElementById("reset-warn");
   warn.replaceChildren(el("li", { class: "muted" }, "Checking each member's channel balance..."));

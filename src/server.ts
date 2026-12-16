@@ -58,6 +58,7 @@ app.get("/api/state", (c) => {
       members: group.members.map(({ rpcUrl: _r, ...m }) => m),
     },
     rounds: allRounds(group, ledger.all(), now),
+    cycleOver: session.cycleOver(now),
     totals,
     records: paymentLog(ledger.all()).map(({ groupId: _g, ...r }) => r),
   }));
@@ -85,10 +86,11 @@ app.post("/api/rounds/:round/pay/:member", async (c) => {
 
 app.get("/api/health", async (c) => c.json(await health(session.engine, session.group)));
 
-app.get("/api/config", (c) => c.json({ resetNeedsKey: Boolean(DEMO_KEY) }));
+// The demo key protects a cycle that is still running. Once a cycle is over, anyone may start the next one.
+app.get("/api/config", (c) => c.json({ resetNeedsKey: Boolean(DEMO_KEY) && !session.cycleOver(), cycleOver: session.cycleOver() }));
 
 app.post("/api/reset", async (c) => {
-  if (!keyOk(c.req.header("x-demo-key") ?? "")) return c.json({ error: "Wrong demo key." }, 403);
+  if (!session.cycleOver() && !keyOk(c.req.header("x-demo-key") ?? "")) return c.json({ error: "Wrong demo key." }, 403);
   try {
     const { group } = await session.reset();
     console.log(`reset: new cycle, round 1 due ${new Date(group.startAt).toISOString()}`);

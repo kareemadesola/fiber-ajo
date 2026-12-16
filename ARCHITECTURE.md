@@ -51,7 +51,7 @@
 | GET | `/api/health` | Per member: node up, channel open, balance covers one contribution and a full cycle |
 | POST | `/api/rounds/:round/pay/:member` | Pay one contribution now (the Pay button) |
 | GET | `/api/config` | Whether Reset needs a key |
-| POST | `/api/reset` | New cycle now. Header `x-demo-key` if `AJO_DEMO_KEY` is set |
+| POST | `/api/reset` | New cycle now. Header `x-demo-key` if `AJO_DEMO_KEY` is set and the cycle is still running |
 
 Node RPC URLs never leave the server.
 

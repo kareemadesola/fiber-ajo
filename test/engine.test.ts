@@ -122,3 +122,15 @@ test("reset starts a clean round 1 now, archives the old record and keeps node k
   await s.engine.autopay();
   assert.equal(paymentLog(s.ledger.all()).filter((r) => r.status === "paid").length, 2);
 });
+
+test("a cycle is over only after its last round has run a full interval", () => {
+  const dir = tmp();
+  const groupFile = join(dir, "group.json");
+  const start = 1_000_000, every = 2 * 60_000; // 3 rounds of 2 minutes
+  saveGroup(groupFromConfig(cfg, start), groupFile);
+  const s = new Session({ configFile: join(dir, "none.json"), groupFile, ledgerFile: join(dir, "ledger.jsonl") });
+  assert.equal(s.cycleOver(start), false, "round 1 just started");
+  assert.equal(s.cycleOver(start + 2 * every), false, "the last round is due but still running");
+  assert.equal(s.cycleOver(start + 3 * every - 1), false);
+  assert.equal(s.cycleOver(start + 3 * every), true, "the last round has had its full interval");
+});
