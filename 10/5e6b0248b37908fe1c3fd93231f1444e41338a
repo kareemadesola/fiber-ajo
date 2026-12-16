@@ -1,0 +1,34 @@
+src/server.ts
+  s_0bab4332dc9389::t_9796f1ff95cf42 61
+  s_0bab4332dc9389::t_f9900b46450f68 89-90,93
+src/session.ts
+  s_0bab4332dc9389::t_b1b742f3557f7a 63-72
+test/engine.test.ts
+  s_0bab4332dc9389::t_f6cd05e6445eda 125-136
+public/app.js
+  s_0bab4332dc9389::t_371d81be4ef13e 213
+  s_0bab4332dc9389::t_155e5ea792701f 88-96
+deploy/ajo.service
+  s_0bab4332dc9389::t_0a15903e364ddc 13-15
+ARCHITECTURE.md
+  s_0bab4332dc9389::t_b16653dd5f7fb6 54
+README.md
+  s_0bab4332dc9389::t_74591b23a7be43 308
+  s_0bab4332dc9389::t_b16653dd5f7fb6 5,96,227,239,291,302
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "105e6b0248b37908fe1c3fd93231f1444e41338a",
+  "prompts": {},
+  "sessions": {
+    "s_0bab4332dc9389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63d4a508-606b-408e-bf3a-376281f3a365",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kadesola <kadesola@gmail.com>"
+    }
+  }
+}
