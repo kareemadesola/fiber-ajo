@@ -134,3 +134,19 @@ test("a cycle is over only after its last round has run a full interval", () => 
   assert.equal(s.cycleOver(start + 3 * every - 1), false);
   assert.equal(s.cycleOver(start + 3 * every), true, "the last round has had its full interval");
 });
+
+test("a cycle is over as soon as every round is paid, before the last interval ends", async () => {
+  const dir = tmp();
+  const groupFile = join(dir, "group.json");
+  const every = 2 * 60_000;
+  const start = Date.now() - 2 * every - 1_000; // all 3 rounds are due, the last one started 1 s ago
+  saveGroup(groupFromConfig(cfg, start), groupFile);
+  const s = new Session({
+    configFile: join(dir, "none.json"), groupFile, ledgerFile: join(dir, "ledger.jsonl"),
+    nodeFor: () => fakeNode({ status: "Success" }),
+  });
+  await s.engine.pay(1, "b");
+  assert.equal(s.cycleOver(), false, "rounds are still unpaid");
+  await s.engine.autopay();
+  assert.equal(s.cycleOver(), true, "every round is paid, so nothing is left to interrupt");
+});

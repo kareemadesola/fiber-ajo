@@ -2,7 +2,7 @@
 
 # Ajo over Fiber
 
-![tests](https://img.shields.io/badge/tests-15%20passing-2FA46A)
+![tests](https://img.shields.io/badge/tests-16%20passing-2FA46A)
 ![network](https://img.shields.io/badge/network-Fiber%20(CKB)%20testnet-FFCC33)
 ![fnn](https://img.shields.io/badge/fnn-v0.10.1-5BA4FF)
 [![live](https://img.shields.io/badge/live-ajo.5--222--130--207.sslip.io-2FA46A)](https://ajo.5-222-130-207.sslip.io)
@@ -236,7 +236,7 @@ What testnet taught us, and the choices we would defend:
 | Payment record with hashes you can look up on the node | **Real** |
 | Failure reasons from the node's own errors, Outstanding panel, Reset | **Real** |
 | Nodes started and reconnected automatically | **Real** |
-| 15 automated tests | **Real** |
+| 16 automated tests | **Real** |
 | The four members | **Simulated**: four nodes we run on one machine, not independent people. The server asks each node to pay. |
 | Starting balances | **Simulated**: the hub sent each member 100 CKB after opening their channel. |
 | Accounts, login, invites | **Not built** |
@@ -299,13 +299,13 @@ Terminal tools: `npm run ajo -- status | check | balances | topup 100 | pay <rou
 ## Tests
 
 ```bash
-npm test     # 15 tests
+npm test     # 16 tests
 ```
 
 They cover the round and payout rules and full-cycle totals; that a failed attempt stores its plain reason and the
 raw node error; that a paid attempt keeps its hash and the record shows it once; that nothing is paid twice or
 before its round; that real fnn error texts map to the right sentences; and that Reset starts a clean round 1, keeps
-the old record and lets autopay run straight away; and that a cycle counts as over (so anyone may start the next one) only after its last round has had its full interval.
+the old record and lets autopay run straight away; and that a cycle counts as over (so anyone may start the next one) once every round is paid, or once its last round has had its full interval.
 
 ## Docs
 

@@ -2,7 +2,7 @@
 // Reset swaps all three for a fresh cycle that starts now, without restarting anything.
 
 import { existsSync, readFileSync } from "node:fs";
-import { groupFromConfig, type Group, type GroupConfig } from "./ajo.js";
+import { allRounds, groupFromConfig, type Group, type GroupConfig } from "./ajo.js";
 import { Engine, type PayerNode } from "./engine.js";
 import { FiberClient } from "./fiber.js";
 import { GROUP_FILE, LEDGER_FILE, Ledger, loadGroup, saveGroup } from "./store.js";
@@ -61,13 +61,14 @@ export class Session {
   }
 
   /**
-   * True once the cycle's time is over: every round has been due for a full interval.
-   * A finished cycle can be restarted without the demo key, because a restart can no longer
-   * interrupt anyone's round.
+   * True once the cycle is finished: every round has been paid in full, or the last round has had its
+   * full interval (even if someone never paid). A finished cycle can be restarted without the demo key,
+   * because a restart can no longer interrupt anyone's round.
    */
   cycleOver(now = Date.now()): boolean {
     const g = this.group;
-    return now >= g.startAt + g.payoutOrder.length * g.roundEveryMs;
+    if (now >= g.startAt + g.payoutOrder.length * g.roundEveryMs) return true;
+    return allRounds(g, this.ledger.all(), now).every((r) => r.complete && r.dueAt <= now);
   }
 
   /** Look up node keys the group file is missing (first run). Returns how many were found. */
