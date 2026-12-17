@@ -1,0 +1,19 @@
+scripts/demo/make-video-remote.sh
+  s_0bab4332dc9389::t_3c5f71036ff199 45-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "d5cacbdb79b0d3fef63210081f2e0e541aea5993",
+  "prompts": {},
+  "sessions": {
+    "s_0bab4332dc9389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63d4a508-606b-408e-bf3a-376281f3a365",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kadesola <kadesola@gmail.com>"
+    }
+  }
+}
