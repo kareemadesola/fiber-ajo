@@ -42,7 +42,8 @@ STOP_DAMI_CMD="ssh $SSH \"pkill -f 'fnn -c [^ ]*fiber/nodes/dami/config.yml'\"" 
   node scripts/demo/record.mjs http://127.0.0.1:8091 "$RAW"
 
 webm="$(ls -t "$RAW"/*.webm | head -1)"
-ffmpeg -y -loglevel error -i "$webm" \
+# Skip the first moments, before the page has loaded and the title card is drawn.
+ffmpeg -y -loglevel error -ss "${VIDEO_TRIM:-1.7}" -i "$webm" \
   -vf "scale=1920:1080:flags=lanczos,fps=30,format=yuv420p" \
   -c:v libx264 -preset slow -crf 20 -movflags +faststart -an "$OUT/ajo-demo.mp4"
 echo "Video: $OUT/ajo-demo.mp4 ($(du -h "$OUT/ajo-demo.mp4" | cut -f1))"
