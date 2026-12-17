@@ -16,14 +16,14 @@ Links used below:
 
 ### 1. Team update
 
-Adesola Kareem and Adedoyin. No changes since registration.
+Adesola Kareem and Adedoyin Adediran. No changes since registration.
 
 - Adesola (engineering): set up the five Fiber testnet nodes and funded the channels between the hub and each
   member; built the payment engine (keysend payments, autopay, no early or double payments, the payment record
   with hashes), the failure reasons matched to real node errors, the server that starts and reconnects the nodes,
   the status page, Reset, the one-command setup script and the tests; hosted the demo on a server with HTTPS; and
   recorded the demo video against the live nodes.
-- Adedoyin (product and testing): tested the app end to end and wrote the list of fixes that
+- Adedoyin Adediran (product and testing): tested the app end to end and wrote the list of fixes that
   shaped the second version (plain failure reasons, payment hashes on the page, the Outstanding panel, Reset from
   the page); caught the bug where rounds were being paid early; pushed for the app to run without anyone starting
   nodes in a terminal; talked to people who run ajo groups about what goes wrong; researched competing ajo apps;

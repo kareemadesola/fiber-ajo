@@ -314,4 +314,4 @@ the old record and lets autopay run straight away; and that a cycle counts as ov
 - [ROADMAP.md](ROADMAP.md): stablecoin pots, onboarding without running a node, default protection
 - [docs/video/narration.md](docs/video/narration.md): the demo script
 
-Team: Adesola Kareem and Adedoyin.
+Team: Adesola Kareem and Adedoyin Adediran.

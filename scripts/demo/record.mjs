@@ -80,7 +80,7 @@ const OVERLAY_CSS = `
 #ov-cap .t { font-size: 25px; font-weight: 600; } #ov-cap p { margin: 6px 0 0 46px; font-size: 19px; color: #cfe6de; }
 .ov-hl { outline: 4px solid #f0a500 !important; outline-offset: 4px; border-radius: 8px; transition: outline .3s; }
 body { padding-bottom: 170px; }
-.toast { top: 18px !important; bottom: auto !important; }`;
+.toast { top: 18px !important; bottom: auto !important; left: auto !important; right: 24px !important; transform: none !important; }`;
 
 const TITLE = `
   <h1>Ajo over Fiber</h1>
@@ -118,7 +118,7 @@ const END = `
     <tr><td>Hub gave each member a 100 CKB starting balance; testnet CKB has no value</td><td class="demo">Simulated</td></tr>
   </table>
   <h2><b>Next:</b> stablecoin (RUSD) pots &middot; invite links with hosted wallets, no node to run &middot; deposits or reputation for members who stop paying</h2>
-  <h2 style="font-size:22px">Team: Adesola Kareem &amp; Adedoyin &middot; github.com/kareemadesola/fiber-ajo</h2>`;
+  <h2 style="font-size:22px">Team: Adesola Kareem &amp; Adedoyin Adediran &middot; github.com/kareemadesola/fiber-ajo</h2>`;
 
 const browser = await chromium.launch({ executablePath: chromePath(), headless: true });
 const context = await browser.newContext({
@@ -202,6 +202,7 @@ stopDami();
 await sleep(3500);
 await payDami();
 await waitFor((s) => daMi(s, 1).state === "failed", 20000, "dami failed");
+await ov("scroll", "#grid"); // keep Dami's row above the caption
 await sleep(1500);
 await ov("hl", "#grid tr:nth-child(5) td:nth-child(2)");
 await ov("caption", 4, "The failure says why, in plain words",
