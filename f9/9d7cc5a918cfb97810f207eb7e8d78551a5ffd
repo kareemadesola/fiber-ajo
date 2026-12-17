@@ -1,0 +1,19 @@
+docs/video/narration.md
+  s_0bab4332dc9389::t_a8ab2ab9b955f7 3-6,10-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "f99d7cc5a918cfb97810f207eb7e8d78551a5ffd",
+  "prompts": {},
+  "sessions": {
+    "s_0bab4332dc9389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63d4a508-606b-408e-bf3a-376281f3a365",
+        "model": "unknown"
+      },
+      "human_author": "kadesola <kadesola@gmail.com>"
+    }
+  }
+}
