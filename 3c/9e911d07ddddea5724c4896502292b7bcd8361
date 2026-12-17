@@ -1,0 +1,23 @@
+README.md
+  s_0bab4332dc9389::t_64882590e5203d 317
+scripts/demo/record.mjs
+  s_0bab4332dc9389::t_64882590e5203d 83,121,205
+docs/submission.md
+  s_0bab4332dc9389::t_64882590e5203d 19,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "3c9e911d07ddddea5724c4896502292b7bcd8361",
+  "prompts": {},
+  "sessions": {
+    "s_0bab4332dc9389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63d4a508-606b-408e-bf3a-376281f3a365",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kadesola <kadesola@gmail.com>"
+    }
+  }
+}
