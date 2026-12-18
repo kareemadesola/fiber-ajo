@@ -17,7 +17,7 @@ each contribution **straight from the payer's Fiber wallet to that round's recip
 members who turn on autopay, explains every failure in plain words, and keeps a record anyone can check against the
 nodes. Running on the **real Fiber testnet**.
 
-**[Live demo](https://ajo.5-222-130-207.sslip.io)** · **[Watch the demo](docs/video/ajo-demo.mp4)** · **[Verify it yourself](#verify-it-yourself)** · **[What is real](#whats-real-vs-simulated--the-honesty-table)** · **[Run it locally](#run-it-locally)**
+**[Live demo](https://ajo.5-222-130-207.sslip.io)** · **[Watch the demo](https://youtu.be/F24AkdBLTyE)** · **[Verify it yourself](#verify-it-yourself)** · **[What is real](#whats-real-vs-simulated--the-honesty-table)** · **[Run it locally](#run-it-locally)**
 
 Built for **Show Me the Use Case: the Fiber Network Product Hackathon** (December 2026).
 
@@ -33,7 +33,7 @@ stop a member's Fiber node for real: the payment fails with a plain-language rea
 owes whom, and the server restarts the node by itself. The cycle runs to the end (everyone paid 30 CKB and received
 30 CKB), and the last scene shows live answers from the nodes themselves.*
 
-Video: [docs/video/ajo-demo.mp4](docs/video/ajo-demo.mp4) (1080p, 3 min 50 s, captions and voice-over). Narration script:
+Video: [YouTube](https://youtu.be/F24AkdBLTyE), or [docs/video/ajo-demo.mp4](docs/video/ajo-demo.mp4) (1080p, 3 min 50 s, captions and voice-over). Narration script:
 [docs/video/narration.md](docs/video/narration.md).
 
 | Start a fresh cycle | A round in progress | A real failure, explained | Who owes whom | Live from the nodes |

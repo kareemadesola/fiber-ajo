@@ -7,7 +7,7 @@ Links used below:
 
 - Live demo: https://ajo.5-222-130-207.sslip.io
 - Code: https://github.com/kareemadesola/fiber-ajo
-- Demo video: https://github.com/kareemadesola/fiber-ajo/blob/main/docs/video/ajo-demo.mp4
+- Demo video: https://youtu.be/F24AkdBLTyE
 - This file (proof for the market and system-design answers): https://github.com/kareemadesola/fiber-ajo/blob/main/docs/submission.md
 
 ---
@@ -289,9 +289,9 @@ get instant, low-fee contributions and one shared record of who paid, with a pay
 
 ### 2. Demo video
 
-https://github.com/kareemadesola/fiber-ajo/blob/main/docs/video/ajo-demo.mp4
+https://youtu.be/F24AkdBLTyE (also in the repo: https://github.com/kareemadesola/fiber-ajo/blob/main/docs/video/ajo-demo.mp4)
 
-About three minutes on the real Fiber testnet, with no edits to the payments. It shows: starting a fresh cycle
+3 min 50 s with voice-over, on the real Fiber testnet, with no edits to the payments. It shows: starting a fresh cycle
 from the page; two members paying by autopay within seconds, each payment listed with its Fiber payment hash; a
 member's Fiber node stopped for real, the payment failing with a plain reason and the Outstanding panel showing
 who owes whom; the server restarting the node and the member paying; the cycle finishing (everyone paid 30 CKB
