@@ -1,0 +1,21 @@
+README.md
+  s_0bab4332dc9389::t_da87f88e68dc99 20,36
+docs/submission.md
+  s_0bab4332dc9389::t_da87f88e68dc99 10,292,294
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.3",
+  "base_commit_sha": "ce6f5e371d9936ea5ae67b6a7766d6280794a9ae",
+  "prompts": {},
+  "sessions": {
+    "s_0bab4332dc9389": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "63d4a508-606b-408e-bf3a-376281f3a365",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "kadesola <kadesola@gmail.com>"
+    }
+  }
+}
