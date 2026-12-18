@@ -34,7 +34,7 @@ and tests it like a user would.
 
 ### 2. Team name
 
-N/A
+Ajo over Fiber
 
 ### 3. Project overview
 
