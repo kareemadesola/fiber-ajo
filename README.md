@@ -33,7 +33,7 @@ stop a member's Fiber node for real: the payment fails with a plain-language rea
 owes whom, and the server restarts the node by itself. The cycle runs to the end (everyone paid 30 CKB and received
 30 CKB), and the last scene shows live answers from the nodes themselves.*
 
-Video: [docs/video/ajo-demo.mp4](docs/video/ajo-demo.mp4) (1080p, captions). Narration script:
+Video: [docs/video/ajo-demo.mp4](docs/video/ajo-demo.mp4) (1080p, 3 min 50 s, captions and voice-over). Narration script:
 [docs/video/narration.md](docs/video/narration.md).
 
 | Start a fresh cycle | A round in progress | A real failure, explained | Who owes whom | Live from the nodes |
